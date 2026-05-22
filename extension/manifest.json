@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn Post Scraper",
+  "version": "0.1.0",
+  "description": "Scrape all posts from a LinkedIn profile's activity page for training data.",
+  "permissions": ["activeTab", "storage", "downloads"],
+  "host_permissions": ["https://www.linkedin.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "LinkedIn Post Scraper"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/in/*/recent-activity/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {}
+}
